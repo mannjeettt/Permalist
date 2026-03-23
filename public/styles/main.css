@@ -1,0 +1,274 @@
+/* --- CSS Variables for Easy Theming --- */
+:root {
+  --primary-color: #a683e3;
+  --secondary-color: #7b43e0;
+  --light-bg: #e4e9fd;
+  --text-color: #00204a;
+  --card-bg: rgba(255, 255, 255, 0.7); /* Slightly more transparent for a better effect */
+  --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+/* --- NEW: Keyframe Animations --- */
+@keyframes subtle-gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes slideInFromLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+
+/* --- Global Styles & Animated Background --- */
+html {
+  background-color: var(--light-bg);
+  background-image: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 50%, var(--light-bg) 100%);
+  min-height: 100vh;
+  font-family: "Poppins", "helvetica neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  
+  /* MODIFIED: Added animation for a living background */
+  background-size: 200% 200%; /* Important for the animation to have room to move */
+  animation: subtle-gradient 15s ease infinite;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: stretch;
+  min-height: 95vh;
+}
+
+main {
+  text-align: center;
+  flex: 1 0 auto;
+}
+
+/* --- Main Card (.box) --- */
+.box {
+  max-width: 450px;
+  margin: 40px auto;
+  background: var(--card-bg);
+  border-radius: 15px;
+  box-shadow: 0px 10px 30px -5px var(--shadow-color);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+
+/* --- Heading Styles --- */
+#heading {
+  background-color: transparent;
+  text-align: center;
+}
+
+h1 {
+  color: #fff; /* Changed to white to pop against the animated background */
+  padding: 20px 10px;
+  font-weight: 600;
+  text-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2); /* Deeper shadow for readability */
+}
+
+/* --- List Item Styles --- */
+.item {
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+  
+  /* MODIFIED: Added slide-in animation and hover transform */
+  animation: slideInFromLeft 0.5s ease-out forwards;
+  transition: all 0.2s ease-in-out;
+}
+
+.item:hover {
+  background-color: rgba(255, 255, 255, 0.4);
+  transform: scale(1.02); /* NEW: Lift effect on hover */
+}
+
+.item:last-child {
+  border-bottom: 0;
+}
+
+
+/* --- Custom Checkbox Styling --- */
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 25px;
+  width: 25px;
+  min-width: 25px;
+  background-color: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 0 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  transition: all 0.2s ease-in-out;
+}
+
+/* MODIFIED: Added a bouncy transition for the checkmark */
+input[type="checkbox"]::after {
+  content: "✔";
+  font-size: 16px;
+  font-weight: 600;
+  color: white;
+  opacity: 0;
+  transform: scale(0);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); /* Bouncy effect! */
+}
+
+input[type="checkbox"]:checked {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+input[type="checkbox"]:checked::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* --- Item Text & Animated Strikethrough --- */
+p {
+  margin: 0;
+  padding: 20px 0;
+  font-size: 18px;
+  color: var(--text-color);
+  flex-grow: 1;
+  text-align: left;
+  transition: color 0.4s ease;
+  position: relative; /* NEW: Required for the strikethrough pseudo-element */
+}
+
+/* NEW: The animated strikethrough line */
+input[type="checkbox"]:checked + p::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--primary-color);
+  transform: translateY(-50%);
+  animation: strikethrough 0.4s ease-in-out forwards;
+}
+
+/* MODIFIED: Removed old text-decoration and changed color transition */
+input[type="checkbox"]:checked + p {
+  color: #aaa;
+}
+
+/* NEW: Keyframe for the strikethrough drawing effect */
+@keyframes strikethrough{
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+
+/* --- Form & Input Field Styles --- */
+form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 15px 20px 15px;
+}
+
+form.edit {
+  padding: 0;
+}
+
+input[type="text"] {
+  height: 50px;
+  border: none; /* Cleaner look */
+  background: rgba(255, 255, 255, 0.5);
+  font-size: 18px;
+  font-weight: 400;
+  width: 100%;
+  border-radius: 10px;
+  padding: 0 15px;
+  margin-right: 15px;
+  color: var(--text-color);
+  transition: box-shadow 0.3s ease;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(166, 131, 227, 0.5);
+}
+
+::placeholder {
+  color: rgba(0, 32, 74, 0.4);
+  opacity: 1;
+}
+
+/* --- Button Styles --- */
+button {
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+button.add {
+  min-width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--primary-color);
+  color: #fff;
+  font-size: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 4px;
+  box-shadow: 0px 5px 15px -5px var(--secondary-color);
+}
+
+button.add:hover {
+  background-color: var(--secondary-color);
+  transform: scale(1.1); /* Lift on hover */
+}
+
+/* NEW: Add a physical "press" effect on click */
+button.add:active {
+  transform: scale(0.95);
+  box-shadow: 0px 2px 10px -5px var(--secondary-color);
+}
+
+button.edit {
+  margin-left: auto;
+  margin-right: 20px;
+  border: none;
+  background: none;
+  opacity: 0.5;
+}
+
+button.edit:hover {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+.icon {
+  height: 20px;
+}
+
+/* --- Footer --- */
+footer {
+  flex: 0 0 auto;
+  color: rgba(255, 255, 255, 0.8);
+  text-align: center;
+  padding-bottom: 20px;
+  font-weight: 300;
+  text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.2);
+}
